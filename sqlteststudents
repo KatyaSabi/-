@@ -1,0 +1,50 @@
+--Создаем базу данных
+CREATE DATABASE students;
+\с students;
+
+--Создаем таблицу с группами
+CREATE TABLE groups (id INT PRIMARY KEY, name VARCHAR(100));
+INSERT INTO groups VALUES (1,'Группа А');
+INSERT INTO groups VALUES (2,'Группа Б');
+INSERT INTO groups VALUES (3,'Группа В');
+
+--Создаем таблицу со студентами
+CREATE TABLE students (stud_id INT PRIMARY KEY, name VARCHAR(100), 
+email VARCHAR (100), group_id INT, FOREIGN KEY (group_id) REFERENCES groups(id));
+INSERT INTO students VALUES (1, 'Иванов Алексей', 'ivanov.a@e
+xample.com',1);
+INSERT INTO students VALUES(2,'Петрова Мария', 'petrova.m@exa
+mple.com',1);
+INSERT INTO students VALUES(3,'Сидоров Иван', 'sidorov.i@exam
+ple.com',2);
+INSERT INTO students VALUES(4,'Кузнецова Анна','kuznetsova.a@
+example.com',2);
+INSERT INTO students VALUES(5,'Смирнов Дмитрий','smirnov.d@ex
+ample.com',3);
+INSERT INTO students VALUES(6,'Фролова Екатерина','frolova.e@
+example.com',3);
+INSERT INTO students VALUES(7,'Лебедев Михаил','lebedev.m@exa
+mple.com',1);
+INSERT INTO students VALUES(8,'Орлова София','orlova.s@exampl
+e.com',2);
+INSERT INTO students VALUES(9,'Новиков Артем','novikov.a@exam
+ple.com',3);
+INSERT INTO students VALUES(10,'Васнецова Алёна','vasnetsova.
+a@example.com',1);
+INSERT INTO students VALUES(11,'Павлов Станислав','pavlov.s@e
+xample.com',2);
+INSERT INTO students VALUES(12,'Жукова Виктория','zhukova.v@e
+xample.com',3);
+
+--Тест на обновление имени одного из студентов
+UPDATE students SET name='Иванов Александр' WHERE stud_id=1;
+
+--Перенести нескольких студентов из одной группы в другую
+UPDATE students SET group_id=3 WHERE group_id=1;
+
+--Попытка изменить номер группы на несуществующий номер
+UPDATE students SET group_id=4 WHERE stud_id=1;
+
+--Обновить одновременно несколько полей для одного студента
+UPDATE students SET name='Норова Екатерина', email='norova.e@example.com' WHERE stud_id=5;
+
